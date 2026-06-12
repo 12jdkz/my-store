@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر التطبيقات المهكرة والأدوات</title>
+    <style>
+        /* تصميم أساسي خفيف وسلس */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --accent-color: #00ff88;
+            --accent-ios: #00bfff;
+            --danger-color: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* الهيدر (رأس الصفحة) */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid var(--card-bg);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        /* العناوين الرئيسية للأقسام */
+        .section-title {
+            font-size: 1.8rem;
+            margin: 30px 0 15px 0;
+            padding-right: 10px;
+            border-right: 4px solid var(--accent-color);
+            color: #ffffff;
+        }
+
+        .section-title.ios {
+            border-right-color: var(--accent-ios);
+        }
+
+        /* شبكة البطاقات */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* تصميم البطاقة */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .card .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .badge.apk { background-color: #3ddc84; color: #000; }
+        .badge.ipa { background-color: var(--accent-ios); color: #fff; }
+        .badge.tools { background-color: #a855f7; color: #fff; }
+
+        .card .features {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .card .features ul {
+            list-style-type: none;
+        }
+
+        .card .features li::before {
+            content: "• ";
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* الأزرار */
+        .btn {
+            display: block;
+            text-align: center;
+            background-color: var(--accent-color);
+            color: #0f172a;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #00cc6c;
+        }
+
+        .btn.ios-btn {
+            background-color: var(--accent-ios);
+            color: #fff;
+        }
+
+        .btn.ios-btn:hover {
+            background-color: #0099cc;
+        }
+
+        /* إخلاء المسؤولية */
+        footer {
+            margin-top: 50px;
+            padding: 25px;
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        footer h4 {
+            color: var(--danger-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        /* التوافق مع الجوال */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- الهيدر -->
+    <header>
+        <h1>متجر التطبيقات والأدوات المعدلة</h1>
+        <p>تحميل مباشر وآمن لجميع تطبيقات الأندرويد والآيفون المهكرة</p>
+    </header>
+
+    <!-- قسم الأدوات والشهادات -->
+    <div class="section-title ios">أدوات الآيفون والشهادات</div>
+    <div class="grid">
+        <!-- E-Sign -->
+        <div class="card">
+            <div>
+                <span class="badge tools">ملف تعريف</span>
+                <h3>أداة E-Sign / K-Sign</h3>
+                <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 15px;">ملف تعريف لتثبيت المتاجر والشهادات للآيفون.</p>
+            </div>
+            <a href="https://www.mediafire.com/file/4fceb5ww0a6ewal/signed_khoindvn_fullchain+new.mobileconfig/file" target="_blank" class="btn ios-btn">تحميل ملف التعريف</a>
+        </div>
+    </div>
+
+    <!-- قسم الأندرويد APK -->
+    <div class="section-title">تطبيقات الأندرويد (APK)</div>
+    <div class="grid">
+        
+        <!-- تيك توك -->
+        <div class="card">
+            <div>
+                <span class="badge apk">أندرويد APK</span>
+                <h3>تيك توك مهكر</h3>
+                <div class="features">
+                    <ul>
+                        <li>مفتوح الميزات (Unlocked)</li>
+                        <li>بدون إعلانات مزعجة</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="https://s1.tmdownload.com/dl/App/Tiktok/TikTok_v42.7.2_Unlocked_[TraidMod.Net].apk" class="btn">تحميل مباشر APK</a>
+        </div>
+
+        <!-- يوتيوب -->
+        <div class="card">
+            <div>
+                <span class="badge apk">أندرويد APK</span>
+                <h3>يوتيوب بريميوم مهكر</h3>
+                <div class="features">
+                    <ul>
+                        <li>تشغيل في الخلفية</li>
+                        <li>بدون أي إعلانات</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="https://s1.tmdownload.com/dl/App/Youtube_Premium/YouTube_Premium_v20.29.34_Black_[TraidMod.Net].apk" class="btn">تحميل مباشر APK</a>
+        </div>
+
+        <!-- فري فاير -->
+        <div class="card">
+            <div>
+                <span class="badge apk">أندرويد APK</span>
+                <h3>فري فاير مهكرة</h3>
+                <div class="features">
+                    <ul>
+                        <li>نسخة معدلة بالكامل Mod</li>
+                        <li>أحدث إصدار</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="https://s1.tmdownload.com/dl/Game/Free_Fire/Free_Fire_v1.122.1_Mod_[TraidMod.CoM].apk" class="btn">تحميل مباشر APK</a>
+        </div>
+
+        <!-- كار باركينج -->
+        <div class="card">
+            <div>
+                <span class="badge apk">أندرويد APK</span>
+                <h3>كار باركينج مهكرة</h3>
+                <div class="features">
+                    <ul>
+                        <li>الأموال تزداد عندما تنفق منها</li>
+                        <li>أموال غير محدودة</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="https://s1.tmdownload.com/dl/Game/Car_Parking/Car_Parking_v4.9.9.1_Unlimited_Money_[TraidMod.CoM].apk" class="btn">تحميل مباشر APK</a>
+        </div>
+
+        <!-- ببجي -->
+        <div class="card">
+            <div>
+                <span class="badge apk">أندرويد APK</span>
+                <h3>ببجي موبايل مهكرة</h3>
+                <div class="features">
+                    <ul>
+                        <li>قائمة غش (Mod Menu)</li>
+                        <li>رادار وايم بوت وكشف خلف الجدران</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="https://s1.tmdownload.com/dl/Game/PUBG_MOBILE_GL/[Installer]_PUBG_MOBILE_GL_v4.2.0_Mod_Menu_[TraidMod.Net].apk" class="btn">تحميل مباشر APK</a>
+        </div>
+
+        <!-- هاي داي -->
+        <div class="card">
+            <div>
+                <span class="badge apk">أندرويد APK</span>
+                <h3>هاي داي مهكرة</h3>
+                <div class="features">
+                    <ul>
+                        <li>نسخة معدلة بالكامل</li>
+                        <li>أموال وموارد غير محدودة</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="https://s1.tmdownload.com/dl/Game/HayDay/Hay_Day_v1.62.180_(TraidMod.Com).apk" class="btn">تحميل مباشر APK</a>
+        </div>
+
+    </div>
+
+    <!-- قسم الآيفون IPA -->
+    <div class="section-title ios">تطبيقات الآيفون (IPA)</div>
+    <div class="grid">
+        
+        <!-- تيك توك IPA -->
+        <div class="card">
+            <div>
+                <span class="badge ipa">آيفون IPA</span>
+                <h3>تيك توك بلس</h3>
+                <div class="features">
+                    <ul>
+                        <li>نسخة BHTikTok</li>
+                        <li>حفظ الفيديوهات وبدون إعلانات</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="https://file.ipaomtk.com/TikTok/TikTok_Videos_Shop_%26_LIVE_BHTikTok-IPAOMTK.com.ipa" class="btn ios-btn">تحميل ملف IPA</a>
+        </div>
+
+        <!-- يوتيوب IPA -->
+        <div class="card">
+            <div>
+                <span class="badge ipa">آيفون IPA</span>
+                <h3>يوتيوب بلس</h3>
+                <div class="features">
+                    <ul>
+                        <li>حجب الإعلانات</li>
+                        <li>التشغيل في الخلفية</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="https://file.ipaomtk.com/YouTube/YouTube-IPAOMTK.COM.ipa" class="btn ios-btn">تحميل ملف IPA</a>
+        </div>
+
+        <!-- سناب شات IPA -->
+        <div class="card">
+            <div>
+                <span class="badge ipa">آيفون IPA</span>
+                <h3>سناب شات بلس</h3>
+                <div class="features">
+                    <ul>
+                        <li>نسخة Snapchat Root</li>
+                        <li>ميزات بلس مميزة</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="https://file.ipaomtk.com/Snapchat/Snapchat-Root-2.ipa" class="btn ios-btn">تحميل ملف IPA</a>
+        </div>
+
+        <!-- Old OS -->
+        <div class="card">
+            <div>
+                <span class="badge ipa">آيفون IPA</span>
+                <h3>تطبيق Old OS</h3>
+                <div class="features">
+                    <ul>
+                        <li>تجربة النظام القديم للآيفون</li>
+                        <li>نسخة كاملة</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="https://ipa.cypwn.xyz/serve/get.php?md5=1e78e7b8133e692b4f36ba049746bf28" class="btn ios-btn">تحميل ملف IPA</a>
+        </div>
+
+        <!-- ديسكورد -->
+        <div class="card">
+            <div>
+                <span class="badge ipa">آيفون IPA</span>
+                <h3>ديسكورد بلس</h3>
+                <div class="features">
+                    <ul>
+                        <li>نسخة معدلة للآيفون</li>
+                        <li>ميزات إضافية</li>
+                    </ul>
+                </div>
+            </div>
+            <a href="https://ipa.cypwn.xyz/serve/get.php?md5=3829718905a52537c7e07199fda8f613" class="btn ios-btn">تحميل ملف IPA</a>
+        </div>
+
+    </div>
+
+    <!-- إخلاء المسؤولية -->
+    <footer>
+        <h4>⚠️ إخلاء مسؤولية هامة</h4>
+        <p>جميع التطبيقات والملفات المتوفرة في هذا الموقع تم جمعها من مصادر عامة ومفتوحة على الإنترنت. نحن لسنا مبرمجي هذه الهاكات أو التطبيقات ولا نتحمل أي مسؤولية ناتجة عن استخدامها. تحميلك للملفات يعني موافقتك على أن الاستخدام يكون على مسؤوليتك الشخصية بالكامل.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
